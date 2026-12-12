@@ -51,7 +51,7 @@ add_algorithm_library(Algorithm_212346076_207177197_B)
 
 
 # Add the main executable
-add_executable(myrobot 
+add_executable(main 
     simulator/main.cpp
     simulator/Simulation.cpp
     simulator/House.cpp

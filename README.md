@@ -21,7 +21,7 @@ C++20 · CMake · STL · multithreading (`std::thread`) · dynamic library loadi
 ```bash
 cmake -S . -B build
 cmake --build build
-./build/myrobot -house_path=./houses -algo_path=./build
+./build/main -house_path=./houses -algo_path=./build
 ```
 
 Add `-summary_only` to print only the results summary. Example house layouts are in [`houses/`](houses).
