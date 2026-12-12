@@ -1,41 +1,41 @@
-#include "Algorithm_212346076_207177197_B.h"
+#include "Algorithm_B.h"
 #include "AlgorithmRegistration.h"
 
-Algorithm_212346076_207177197_B::Algorithm_212346076_207177197_B() :
+Algorithm_B::Algorithm_B() :
         sensors_(nullptr), max_steps_(0), prev_state(State::EXPLORE), curr_state(State::EXPLORE) {
     explorer_ = Explorer();
 }
 
-void Algorithm_212346076_207177197_B::setSensors(SensorImpl &sensors) {
+void Algorithm_B::setSensors(SensorImpl &sensors) {
     sensors_ = &sensors;
     docking_station = {sensors_->getCurrentPosition().first, sensors_->getCurrentPosition().second};
 }
 
-void Algorithm_212346076_207177197_B::setMaxSteps(std::size_t maxSteps) {
+void Algorithm_B::setMaxSteps(std::size_t maxSteps) {
     max_steps_ = maxSteps;
 }
 
-void Algorithm_212346076_207177197_B::setWallsSensor(const WallsSensor& wallsSensor) {
+void Algorithm_B::setWallsSensor(const WallsSensor& wallsSensor) {
     setSensors(const_cast<SensorImpl&>(dynamic_cast<const SensorImpl&>(wallsSensor)));
 }
 
-void Algorithm_212346076_207177197_B::setDirtSensor(const DirtSensor& dirtSensor) {
+void Algorithm_B::setDirtSensor(const DirtSensor& dirtSensor) {
     setSensors(const_cast<SensorImpl&>(dynamic_cast<const SensorImpl&>(dirtSensor)));
 }
 
-void Algorithm_212346076_207177197_B::setBatteryMeter(const BatteryMeter& batteryMeter) {
+void Algorithm_B::setBatteryMeter(const BatteryMeter& batteryMeter) {
     setSensors(const_cast<SensorImpl&>(dynamic_cast<const SensorImpl&>(batteryMeter)));
 }
 
-bool Algorithm_212346076_207177197_B::StateChanged() const {
+bool Algorithm_B::StateChanged() const {
     return prev_state != curr_state;
 }
 
-State Algorithm_212346076_207177197_B::getCurrentState() const {
+State Algorithm_B::getCurrentState() const {
     return curr_state;
 }
 
-int Algorithm_212346076_207177197_B::getMinDistanceOfNeighbors(const Position& curr_pos) {
+int Algorithm_B::getMinDistanceOfNeighbors(const Position& curr_pos) {
     if (curr_pos == docking_station) return 0;
     int minDistance = INT_MAX;
     std::vector<std::pair<int, int>> neighbors = explorer_.getNeighbors({curr_pos.r, curr_pos.c});
@@ -57,7 +57,7 @@ int Algorithm_212346076_207177197_B::getMinDistanceOfNeighbors(const Position& c
     return minDistance;
 }
 
-void Algorithm_212346076_207177197_B::updateExplorerInfo(Position current_position_) {
+void Algorithm_B::updateExplorerInfo(Position current_position_) {
     if (!explorer_.explored(current_position_)) {
         explorer_.setDirtLevel(current_position_, sensors_->dirtLevel());
         explorer_.setDistance(current_position_, getMinDistanceOfNeighbors(current_position_));
@@ -72,7 +72,7 @@ void Algorithm_212346076_207177197_B::updateExplorerInfo(Position current_positi
     }
 }
 
-void Algorithm_212346076_207177197_B::updatePosition(Step stepDirection, Position& current_position_) {
+void Algorithm_B::updatePosition(Step stepDirection, Position& current_position_) {
     switch (stepDirection) {
         case Step::North: current_position_.r--; break;
         case Step::East:  current_position_.c++; break;
@@ -83,7 +83,7 @@ void Algorithm_212346076_207177197_B::updatePosition(Step stepDirection, Positio
     }
 }
 
-std::string Algorithm_212346076_207177197_B::stateToString(State state) {
+std::string Algorithm_B::stateToString(State state) {
     switch (state) {
         case State::EXPLORE: return "EXPLORE";
         case State::TO_DOCK: return "TO_DOCK";
@@ -95,7 +95,7 @@ std::string Algorithm_212346076_207177197_B::stateToString(State state) {
     }
 }
 
-Step Algorithm_212346076_207177197_B::nextStep() {
+Step Algorithm_B::nextStep() {
     std::cout << "curr_state: " << stateToString(curr_state) << std::endl;
     Position curr_pos = {sensors_->getCurrentPosition().first, sensors_->getCurrentPosition().second};
     auto path = explorer_.getShortestPath_A(sensors_->getCurrentPosition(),
@@ -270,5 +270,5 @@ Step Algorithm_212346076_207177197_B::nextStep() {
 }
 
 extern "C" {
-REGISTER_ALGORITHM(Algorithm_212346076_207177197_B);
+REGISTER_ALGORITHM(Algorithm_B);
 }

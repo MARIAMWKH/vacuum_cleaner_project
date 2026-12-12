@@ -1,5 +1,5 @@
-#ifndef HW3_SKELETON_ALGORITHM_212346076_207177197_B_H
-#define HW3_SKELETON_ALGORITHM_212346076_207177197_B_H
+#ifndef HW3_SKELETON_ALGORITHM_team_B_H
+#define HW3_SKELETON_ALGORITHM_team_B_H
 
 #include "../simulator/Explorer.h"
 #include "../common/AbstractAlgorithm.h"
@@ -9,10 +9,10 @@
 #include <iostream>
 #include <queue>
 
-class Algorithm_212346076_207177197_B : public AbstractAlgorithm {
+class Algorithm_B : public AbstractAlgorithm {
 public:
-    Algorithm_212346076_207177197_B();
-    virtual ~Algorithm_212346076_207177197_B() = default;
+    Algorithm_B();
+    virtual ~Algorithm_B() = default;
     void setMaxSteps(std::size_t maxSteps) override;
     void setWallsSensor(const WallsSensor &) override;
     void setDirtSensor(const DirtSensor &) override;
@@ -39,4 +39,4 @@ private:
     std::string stateToString(State state);
 };
 
-#endif //HW3_SKELETON_ALGORITHM_212346076_207177197_B_H
+#endif //HW3_SKELETON_ALGORITHM_team_B_H

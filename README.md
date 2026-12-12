@@ -32,7 +32,7 @@ Add `-summary_only` to print only the results summary. Example house layouts are
 
 ## Introduction
 
-This project simulates the behavior of an autonomous vacuum cleaner in a house environment. The vacuum's movement is controlled by different algorithms that explore the house, clean dirt, and return to the docking station when needed. This README provides detailed explanations of the core components of the project, including the `Explorer` class, the algorithms (`Algorithm_212346076_207177197_A` and `Algorithm_212346076_207177197_B`), and additional classes such as `Vacuum`, `House`, and `Simulation`. It also describes how these components interact with each other to create a cohesive simulation environment.
+This project simulates the behavior of an autonomous vacuum cleaner in a house environment. The vacuum's movement is controlled by different algorithms that explore the house, clean dirt, and return to the docking station when needed. This README provides detailed explanations of the core components of the project, including the `Explorer` class, the algorithms (`Algorithm_A` and `Algorithm_B`), and additional classes such as `Vacuum`, `House`, and `Simulation`. It also describes how these components interact with each other to create a cohesive simulation environment.
 
 ## Overview of Components and Interactions
 
@@ -88,11 +88,11 @@ The `Explorer` class is central to the navigation and mapping functions of the v
 
 ## Algorithms
 
-### Algorithm_212346076_207177197_A
+### Algorithm_A
 
 #### Overview
 
-`Algorithm_212346076_207177197_A` is a depth-first search (DFS) based algorithm that controls the vacuum's movement. It explores the house by prioritizing unexplored areas and returns to the dock when necessary. This algorithm is simple but effective for exploring large areas.
+`Algorithm_A` is a depth-first search (DFS) based algorithm that controls the vacuum's movement. It explores the house by prioritizing unexplored areas and returns to the dock when necessary. This algorithm is simple but effective for exploring large areas.
 
 #### Key Features
 
@@ -126,17 +126,17 @@ The `Explorer` class is central to the navigation and mapping functions of the v
 - **TO_POS**: Used to move to a specific position, such as the closest unexplored area.
 - **FINISH**: The final state, activated when all areas are explored or the maximum steps are reached.
 
-### Algorithm_212346076_207177197_B
+### Algorithm_B
 
 #### Overview
 
-`Algorithm_212346076_207177197_B` is an enhanced algorithm that combines BFS for exploration with optimized pathfinding to navigate the house. It ensures efficient exploration and cleaning while considering battery constraints.
+`Algorithm_B` is an enhanced algorithm that combines BFS for exploration with optimized pathfinding to navigate the house. It ensures efficient exploration and cleaning while considering battery constraints.
 
 #### Key Features
 
 - **BFS Queue**: The algorithm uses a BFS queue to prioritize exploration of nearby unexplored areas. The `Explorer` helps maintain the queue and updates it as new areas are discovered.
 
-- **State Management**: The algorithm uses different states (similar to `Algorithm_212346076_207177197_A`) to handle exploration, cleaning, and docking. The `Explorer` provides the necessary information to make state transitions.
+- **State Management**: The algorithm uses different states (similar to `Algorithm_A`) to handle exploration, cleaning, and docking. The `Explorer` provides the necessary information to make state transitions.
 
 - **Battery Optimization**: The algorithm continuously monitors the battery level and calculates the shortest path back to the docking station, ensuring that the vacuum never runs out of power far from the dock.
 

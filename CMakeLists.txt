@@ -46,8 +46,8 @@ function(add_algorithm_library NAME)
 endfunction()
 
 # Add your algorithm libraries
-add_algorithm_library(Algorithm_212346076_207177197_A)
-add_algorithm_library(Algorithm_212346076_207177197_B)
+add_algorithm_library(Algorithm_A)
+add_algorithm_library(Algorithm_B)
 
 
 # Add the main executable
@@ -79,6 +79,6 @@ install(TARGETS main AlgorithmRegistrar
     RUNTIME DESTINATION bin
     LIBRARY DESTINATION lib
 )
-install(TARGETS Algorithm_212346076_207177197_B Algorithm_212346076_207177197_A
+install(TARGETS Algorithm_B Algorithm_A
     LIBRARY DESTINATION lib
 )

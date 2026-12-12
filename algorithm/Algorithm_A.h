@@ -1,14 +1,14 @@
-#ifndef HW3_SKELETON_ALGORITHM_212346076_207177197_A_H
-#define HW3_SKELETON_ALGORITHM_212346076_207177197_A_H
+#ifndef HW3_SKELETON_ALGORITHM_team_A_H
+#define HW3_SKELETON_ALGORITHM_team_A_H
 #include "../simulator/Explorer.h"
 #include "../common/AbstractAlgorithm.h"
 #include "../common/SensorImpl.h"
 #include "../common/states.h"
 #include <climits>
-class Algorithm_212346076_207177197_A : public AbstractAlgorithm {
+class Algorithm_A : public AbstractAlgorithm {
 public:
-Algorithm_212346076_207177197_A();
-virtual ~Algorithm_212346076_207177197_A() = default;
+Algorithm_A();
+virtual ~Algorithm_A() = default;
 void setMaxSteps(std::size_t maxSteps) override;
 void setWallsSensor(const WallsSensor &) override;
 void setDirtSensor(const DirtSensor &) override;
@@ -31,4 +31,4 @@ int getMinDistanceOfNeighbors(const Position& curr_pos);
 void updatePosition(Step stepDirection, Position& curr_pos);
 std::string stateToString(State state);
 };
-#endif //HW3_SKELETON_ALGORITHM_212346076_207177197_A_H
+#endif //HW3_SKELETON_ALGORITHM_team_A_H
