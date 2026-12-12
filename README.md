@@ -1,4 +1,34 @@
-# Vacuum Simulation - README
+# 🤖 Autonomous Vacuum Cleaner Simulation
+
+A C++20 simulator in which autonomous vacuum-cleaner algorithms explore unknown houses, clean dirt, and manage their battery, while a multithreaded simulator scores each algorithm across many houses.
+
+## ✨ Highlights
+
+- **Two pluggable algorithms**, each built as its own shared library (`.so`) and loaded at runtime:
+  - **Algorithm A**: DFS-based exploration that prioritizes unexplored areas
+  - **Algorithm B**: BFS-based exploration with battery-aware path planning
+- **A\* pathfinding** to reach dirt, unexplored areas, or the docking station along the shortest route
+- **Battery management**: the robot always keeps enough charge to return to the dock
+- **Multithreaded simulation** that runs every algorithm on every house in parallel and writes a score summary
+- **Sensor abstraction** with wall, dirt, and battery sensors, so the algorithms only see what a real robot would
+
+## 🛠️ Tech
+
+C++20 · CMake · STL · multithreading (`std::thread`) · dynamic library loading · BFS · DFS · A\*
+
+## 🚀 Build and run
+
+```bash
+cmake -S . -B build
+cmake --build build
+./build/myrobot -house_path=./houses -algo_path=./build
+```
+
+Add `-summary_only` to print only the results summary. Example house layouts are in [`houses/`](houses).
+
+---
+
+## 📖 Detailed design documentation
 
 ## Introduction
 
